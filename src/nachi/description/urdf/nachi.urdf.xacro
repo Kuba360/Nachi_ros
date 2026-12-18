@@ -19,8 +19,4 @@
     name="MZ04Hardware"
     use_fake_hardware="${use_fake_hardware}"
     nachi_ip="${nachi_ip}"/>
-
-
-
-
 </robot>

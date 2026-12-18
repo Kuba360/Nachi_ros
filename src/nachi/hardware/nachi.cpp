@@ -89,26 +89,26 @@ CallbackReturn RobotSystem::on_init(const hardware_interface::HardwareComponentI
 CallbackReturn RobotSystem::on_configure(const rclcpp_lifecycle::State & /*previous_state*/)
 {
     
-  std::fill_n(fValue,6,0.0f);
-  config=false;
+//  std::fill_n(fValueR,6,0.0f);
+//  config=false;
 
-  config=communication_.read_axis(fValue);
+  config=communication_.read_axis(fValueR);
   if(!config)return CallbackReturn::ERROR;
 
   for (size_t i = 0; i < 6; i++) {
-    joint_position_[i]=fValue[i] * std::numbers::pi/180.0;
-    joint_position_command_[i]=fValue[i] * std::numbers::pi/180.0;
+    joint_position_[i]=fValueR[i] * std::numbers::pi/180.0;
+    joint_position_command_[i]=fValueR[i] * std::numbers::pi/180.0;
   }
 
 
-  config=communication_.activate_motors();
+  config=communication_.check_motors();
   if(!config)return CallbackReturn::ERROR;
 
   config=communication_.set_motors_speed(5,5);  //max is 5 , 3 is preferred
   if(!config)return CallbackReturn::ERROR;
 
-  config=communication_.configure_recordings();
-  if(!config)return CallbackReturn::ERROR;
+  // config=communication_.configure_recordings();
+  // if(!config)return CallbackReturn::ERROR;
 
 
   return CallbackReturn::SUCCESS;
@@ -130,14 +130,14 @@ CallbackReturn RobotSystem::on_deactivate(const rclcpp_lifecycle::State & /*prev
 
 return_type RobotSystem::read(const rclcpp::Time & /*time*/, const rclcpp::Duration & /*period*/)
 {
-  std::fill_n(fValue,6,0.0f);
-  config=false;
+ // std::fill_n(fValueR,6,0.0f);
+ // config=false;
 
-  config=communication_.read_axis(fValue);
+  config=communication_.read_axis(fValueR);
   if(!config)return return_type::ERROR;
 
   for (size_t i = 0; i < 6; i++) {
-    joint_position_[i]=fValue[i] * std::numbers::pi/180.0;
+    joint_position_[i]=fValueR[i] * std::numbers::pi/180.0;
   }
 
   return return_type::OK;
@@ -151,7 +151,7 @@ return_type RobotSystem::write(const rclcpp::Time & /*time*/, const rclcpp::Dura
 {
   bool diff=false;
   config=false;
-  std::fill_n(fValue,6,0.0f);
+  std::fill_n(fValueW,6,0.0f);
 
   for(int i=0;i<6;i++){
     if(jnts_com[i]!=joint_position_command_[i]){
@@ -163,10 +163,10 @@ return_type RobotSystem::write(const rclcpp::Time & /*time*/, const rclcpp::Dura
   if(diff){
     for(int i=0;i<6;i++){
       jnts_com[i]=joint_position_command_[i];
-      fValue[i]=jnts_com[i]*(180.0/std::numbers::pi);
+      fValueW[i]=jnts_com[i]*(180.0/std::numbers::pi);
     }
 
-    config=communication_.move1(fValue);
+    config=communication_.move1(fValueW);
 
     if(!config)return return_type::ERROR;
   }

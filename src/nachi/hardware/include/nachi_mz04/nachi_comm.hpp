@@ -15,6 +15,8 @@
 #endif
 
 #define NUM_OF_AXES (6)
+#define MEC_NO (1)
+#define AXIS_MAX (6)
 
 namespace nachi_mz04{
 
@@ -31,21 +33,19 @@ class OpenNRIF{
         void set_logger(const rclcpp::Logger& logger){logger_=logger;}
         bool connect(std::string ip);
         void disconnect();
-        bool read_axis(float *fValue);
-        bool activate_motors();
+        bool check_motors();
         bool set_motors_speed(int SetManSpeed, int SetChkSpeed);
         bool configure_recordings();
-        bool move1(float *fValue);
+        bool read_axis(float *fValueR);
+        bool move1(float *fValueW);
 
-      
     private:
         rclcpp::Logger logger_=rclcpp::get_logger("nachi");
-        bool connected_=false;
 
         int nErr=0;
         int nErr2 = 0;
         int nXmlOpenId = 0;
-        BOOL bVal;
+        BOOL bVal=false;
 
 };
 

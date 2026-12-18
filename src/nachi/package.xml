@@ -5,14 +5,17 @@
   <version>0.0.0</version>
   <description>Nachi package for ros2_control.</description>
 
-  <maintainer email="denis.stogl@stoglrobotics.de">Dr.-Ing. Denis Štogl</maintainer>
+  <!-- <maintainer email="denis.stogl@stoglrobotics.de">Dr.-Ing. Denis Štogl</maintainer>
   <maintainer email="bence.magyar.robotics@gmail.com">Bence Magyar</maintainer>
   <maintainer email="christoph.froehlich@ait.ac.at">Christoph Froehlich</maintainer>
   <maintainer email="sai.kishor@pal-robotics.com">Sai Kishor Kothakota</maintainer>
 
-  <license>Apache-2.0</license>
+  
 
-  <author email="denis.stogl@stoglrobotics.de">Dr.-Ing. Denis Štogl</author>
+  <author email="denis.stogl@stoglrobotics.de">Dr.-Ing. Denis Štogl</author> -->
+  <license>Apache-2.0</license>
+  <maintainer email="todo@to.do">to do </maintainer>
+  <author email="todo@to.do">to do </author>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
   <build_depend>ros2_control_cmake</build_depend>

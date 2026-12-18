@@ -1,355 +1,360 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro"
        name="gripper_tf">
+  <xacro:macro name="gripper_tf" params="parent">
 
-    <xacro:macro name="gripper_tf" params="parent">
-        <link
-            name="Adapter1">
-            <inertial>
-            <origin
-                xyz="0.00057676 -0.00033298 0.029349"
-                rpy="0 0 0" />
-            <mass
-                value="0.08657" />
-            <inertia
-                ixx="4.7225E-05"
-                ixy="-2.9463E-07"
-                ixz="1.4842E-07"
-                iyy="4.6885E-05"
-                iyz="-8.5684E-08"
-                izz="5.3127E-05" />
-            </inertial>
-            <visual>
-            <origin
-                xyz="0 0 0"
-                rpy="0 0 0" />
-            <geometry>
-                <mesh
-                filename="package://nachi_mz04/meshes/Adapter1.STL" />
-            </geometry>
-            <material
-                name="">
-                <color
-                rgba="0.79216 0.81961 0.93333 1" />
-            </material>
-            </visual>
-            <collision>
-            <origin
-                xyz="0 0 0"
-                rpy="0 0 0" />
-            <geometry>
-                <mesh
-                filename="package://nachi_mz04/meshes/Adapter1.STL" />
-            </geometry>
-            </collision>
-        </link>
-        <joint
-            name="Joint_a1"
-            type="fixed">
+    <xacro:property name="m_real_tf" value="0.3"/>
+    <xacro:property name="m_real_gripper" value="0.53"/>
+    <xacro:property name="m_urdf_tf" value="0.13167"/>
+    <xacro:property name="m_urdf_gripper" value="0.00027513"/>
+    <xacro:property name="k1" value="${m_real_tf / m_urdf_tf}"/>
+    <xacro:property name="k2" value="${m_real_gripper / m_urdf_gripper}"/>
+    <link
+      name="Adapter1">
+      <inertial>
+        <origin
+          xyz="-5.85450065336557E-09 0.000665977557773377 0.0293494344434916"
+          rpy="0 0 0" />
+        <mass
+          value="0.0865699270596789" />
+        <inertia
+          ixx="4.67151193662231E-05"
+          ixy="-4.33893631627725E-12"
+          ixz="-2.98236394970962E-12"
+          iyy="4.73955473527433E-05"
+          iyz="1.713736123698E-07"
+          izz="5.31273069414944E-05" />
+      </inertial>
+      <visual>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://nachi_mz04/meshes/Adapter1.STL" />
+        </geometry>
+        <material
+          name="">
+          <color
+            rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+        </material>
+      </visual>
+      <collision>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://nachi_mz04/meshes/Adapter1.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint
+        name="Joint_a1"
+        type="fixed">
 
-            <parent
-            link="${parent}"/>
-            <child
-            link="Adapter1"/>
-        
-            <origin xyz="0.01 0 0" rpy=" 0 1.5708 0"/>
-        </joint> 
-        <link
-            name="Tf_sensor">
-            <inertial>
-            <origin
-                xyz="0.00011824 7.8178E-05 0.012718"
-                rpy="0 0 0" />
-            <mass
-                value="0.13168" />
-            <inertia
-                ixx="6.1664E-05"
-                ixy="-4.4191E-07"
-                ixz="8.553E-08"
-                iyy="6.2206E-05"
-                iyz="3.8839E-08"
-                izz="0.00010988" />
-            </inertial>
-            <visual>
-            <origin
-                xyz="0 0 0"
-                rpy="0 0 0" />
+        <parent
+        link="${parent}"/>
+        <child
+        link="Adapter1"/>
+        <origin xyz="0.01 0 0" rpy="1.5708 1.9 1.5708"/>
+    </joint> 
+    <link
+      name="Tf_sensor">
+      <inertial>
+        <origin
+          xyz="-9.7332E-06 0.000138 0.012718"
+          rpy="0 0 0" />
+        <mass
+          value="${m_real_tf}" />
+        <inertia
+          ixx="${6.2429E-05 * k1}"
+          ixy="${-1.5251E-08 * k1}"
+          ixz="${1.0679E-08 * k1}"
+          iyy="${6.1411E-05 * k1}"
+          iyz="${9.0205E-08 * k1}"
+          izz="${0.00010985 * k1}" />
+      </inertial>
+      <visual>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://nachi_mz04/meshes/Tf_sensor.STL" />
+        </geometry>
+        <material
+          name="">
+          <color
+            rgba="0.79216 0.81961 0.93333 1" />
+        </material>
+      </visual>
+      <collision>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://nachi_mz04/meshes/Tf_sensor.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint
+      name="Joint_tf"
+      type="fixed">
+      <origin
+        xyz="0 0 0.047"
+        rpy="0 0 0" />
+      <parent
+        link="Adapter1" />
+      <child
+        link="Tf_sensor" />
+      <axis
+        xyz="0 0 0" />
+    </joint>
+    <link
+      name="Adapter2">
+      <inertial>
+        <origin
+          xyz="5.20417042793042E-17 -7.11265554038812E-06 0.0126580823042476"
+          rpy="0 0 0" />
+        <mass
+          value="0.116828088301454" />
+        <inertia
+          ixx="4.65141981651651E-05"
+          ixy="2.10119419490725E-12"
+          ixz="-2.23651361151833E-20"
+          iyy="5.81324090438152E-05"
+          iyz="7.34726179835884E-09"
+          izz="9.23616770419575E-05" />
+      </inertial>
+      <visual>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://nachi_mz04/meshes/Adapter2.STL" />
+        </geometry>
+        <material
+          name="">
+          <color
+            rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+        </material>
+      </visual>
+      <collision>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://nachi_mz04/meshes/Adapter2.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint
+      name="Joint_a2"
+      type="fixed">
+      <origin
+        xyz="0 0 0.0254"
+        rpy="0 0 0" />
+      <parent
+        link="Tf_sensor" />
+      <child
+        link="Adapter2" />
+      <axis
+        xyz="0 0 0" />
+    </joint>
+    <link
+      name="Gripper">
+      <inertial>
+        <origin
+          xyz="-0.016884 0.017297 0.0288"
+          rpy="0 0 0" />
+        <mass
+          value="${m_real_gripper}" />
+        <inertia
+          ixx="${4.5924E-09 * k2}"
+          ixy="${-1.5458E-09 * k2}"
+          ixz="${-4.1376E-15 * k2}"
+          iyy="${4.5898E-09 * k2}"
+          iyz="${4.7966E-15 * k2}"
+          izz="${3.4748E-09 * k2}" />
+      </inertial>
+      <visual>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://nachi_mz04/meshes/Gripper.STL" />
+        </geometry>
+        <material
+          name="">
+          <color
+            rgba="0.64706 0.61961 0.58824 1" />
+        </material>
+      </visual>
+      <collision>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://nachi_mz04/meshes/Gripper.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint
+      name="Joint_gripper"
+      type="fixed">
+      <origin
+        xyz="0 0 0.0252"
+        rpy="0 0 0" />
+      <parent
+        link="Adapter2" />
+      <child
+        link="Gripper" />
+      <axis
+        xyz="0 0 0" />
+    </joint>
+    <link
+      name="Finger1">
+      <inertial>
+        <origin
+          xyz="0.0080605942807889 -0.0116042070544526 0.0214298061503551"
+          rpy="0 0 0" />
+        <mass
+          value="0.0168276037516423" />
+        <inertia
+          ixx="3.34661264471269E-06"
+          ixy="1.43148971334058E-09"
+          ixz="-2.05513801096438E-07"
+          iyy="2.37045180144862E-06"
+          iyz="-4.49477747173079E-08"
+          izz="2.34087918164309E-06" />
+      </inertial>
+      <visual>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://nachi_mz04/meshes/Finger1.STL" />
+        </geometry>
+        <material
+          name="">
+          <color
+            rgba="0.647058823529412 0.619607843137255 0.588235294117647 1" />
+        </material>
+      </visual>
+      <collision>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://nachi_mz04/meshes/Finger1.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint
+      name="Joint_finger1"
+      type="prismatic">
+      <origin
+        xyz="-0.00082247 -0.018485 0.04055"
+        rpy="0 0 0.7854" />
+      <parent
+        link="Gripper" />
+      <child
+        link="Finger1" />
+      <axis
+        xyz="0 1 0" />
+      <limit
+        lower="0"
+        upper="0.025"
+        effort="10"
+        velocity="0.1" />
+    </joint>
+    <link
+      name="Finger2">
+      <inertial>
+        <origin
+          xyz="-0.00806059428078893 0.0116042070544526 0.0214298061503551"
+          rpy="0 0 0" />
+        <mass
+          value="0.0168276037516423" />
+        <inertia
+          ixx="3.34661264471269E-06"
+          ixy="1.43148971334038E-09"
+          ixz="2.05513801096438E-07"
+          iyy="2.37045180144862E-06"
+          iyz="4.49477747173081E-08"
+          izz="2.34087918164309E-06" />
+      </inertial>
+      <visual>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://nachi_mz04/meshes/Finger2.STL" />
+        </geometry>
+        <material
+          name="">
+          <color
+            rgba="0.647058823529412 0.619607843137255 0.588235294117647 1" />
+        </material>
+      </visual>
+      <collision>
+        <origin
+          xyz="0 0 0"
+          rpy="0 0 0" />
+        <geometry>
+          <mesh
+            filename="package://nachi_mz04/meshes/Finger2.STL" />
+        </geometry>
+      </collision>
+    </link>
+    <joint
+      name="Joint_finger2"
+      type="prismatic">
+      <origin
+        xyz="0.00082247 0.018485 0.04055"
+        rpy="0 0 0.7854" />
+      <parent
+        link="Gripper" />
+      <child
+        link="Finger2" />
+      <axis
+        xyz="0 1 0" />
+      <limit
+        lower="0"
+        upper="0.025"
+        effort="10"
+        velocity="0.1" />
+        <mimic joint="Joint_finger1"
+        multiplier="1.0" offset="0.0"/>
+    </joint>
+    <link name="tcp">
+        <visual>
             <geometry>
-                <mesh
-                filename="package://nachi_mz04/meshes/Tf_sensor.STL" />
+            <sphere radius="0.005"/>
             </geometry>
-            <material
-                name="">
-                <color
-                rgba="0.75686 0.76863 0.75294 1" />
+            <material name="red">
+            <color rgba="1 0 0 1"/>
             </material>
-            </visual>
-            <collision>
-            <origin
-                xyz="0 0 0"
-                rpy="0 0 0" />
-            <geometry>
-                <mesh
-                filename="package://nachi_mz04/meshes/Tf_sensor.STL" />
-            </geometry>
-            </collision>
-        </link>
-        <joint
-            name="Joint_tf"
-            type="fixed">
-            <origin
-            xyz="0 0 0.047"
-            rpy="0 0 0" />
-            <parent
-            link="Adapter1" />
-            <child
-            link="Tf_sensor" />
-            <axis
-            xyz="0 0 0" />
-        </joint>
-        <link
-            name="Adapter2">
-            <inertial>
-            <origin
-                xyz="6.1597E-06 3.5563E-06 0.012658"
-                rpy="0 0 0" />
-            <mass
-                value="0.11683" />
-            <inertia
-                ixx="5.5228E-05"
-                ixy="5.0308E-06"
-                ixz="-6.3629E-09"
-                iyy="4.9419E-05"
-                iyz="-3.6736E-09"
-                izz="9.2362E-05" />
-            </inertial>
-            <visual>
-            <origin
-                xyz="0 0 0"
-                rpy="0 0 0" />
-            <geometry>
-                <mesh
-                filename="package://nachi_mz04/meshes/Adapter2.STL" />
-            </geometry>
-            <material
-                name="">
-                <color
-                rgba="0.79216 0.81961 0.93333 1" />
-            </material>
-            </visual>
-            <collision>
-            <origin
-                xyz="0 0 0"
-                rpy="0 0 0" />
-            <geometry>
-                <mesh
-                filename="package://nachi_mz04/meshes/Adapter2.STL" />
-            </geometry>
-            </collision>
-        </link>
-
-
-
-        <joint
-            name="Joint_a2"
-            type="fixed">
-            <origin
-            xyz="0 0 0.0254"
-            rpy="0 0 0" />
-            <parent
-            link="Tf_sensor" />
-            <child
-            link="Adapter2" />
-            <axis
-            xyz="0 0 0" />
-        </joint>
-        <link
-            name="Gripper">
-            <inertial>
-            <origin
-                xyz="0.023269 -0.0065405 0.028999"
-                rpy="0 0 0" />
-            <mass
-                value="0.00027513" />
-            <inertia
-                ixx="5.9291E-09"
-                ixy="-7.7402E-10"
-                ixz="-5.5767E-15"
-                iyy="3.253E-09"
-                iyz="1.0119E-15"
-                izz="3.4748E-09" />
-            </inertial>
-            <visual>
-            <origin
-                xyz="0 0 0"
-                rpy="0 0 0" />
-            <geometry>
-                <mesh
-                filename="package://nachi_mz04/meshes/Gripper.STL" />
-            </geometry>
-            <material
-                name="">
-                <color
-                rgba="0.64706 0.61961 0.58824 1" />
-            </material>
-            </visual>
-            <collision>
-            <origin
-                xyz="0 0 0"
-                rpy="0 0 0" />
-            <geometry>
-                <mesh
-                filename="package://nachi_mz04/meshes/Gripper.STL" />
-            </geometry>
-            </collision>
-        </link>
-        <joint
-            name="Joint_gripper"
-            type="fixed">
-            <origin
-            xyz="0 0 0.025"
-            rpy="0 0 0" />
-            <parent
-            link="Adapter2" />
-            <child
-            link="Gripper" />
-            <axis
-            xyz="0 0 0" />
-        </joint>
-        <link
-            name="Finger1">
-            <inertial>
-            <origin
-                xyz="0.011604 0.0080606 0.02143"
-                rpy="0 0 0" />
-            <mass
-                value="0.016828" />
-            <inertia
-                ixx="2.3705E-06"
-                ixy="-1.4315E-09"
-                ixz="4.4948E-08"
-                iyy="3.3466E-06"
-                iyz="-2.0551E-07"
-                izz="2.3409E-06" />
-            </inertial>
-            <visual>
-            <origin
-                xyz="0 0 0"
-                rpy="0 0 0" />
-            <geometry>
-                <mesh
-                filename="package://nachi_mz04/meshes/Finger1.STL" />
-            </geometry>
-            <material
-                name="">
-                <color
-                rgba="0.79216 0.81961 0.93333 1" />
-            </material>
-            </visual>
-            <collision>
-            <origin
-                xyz="0 0 0"
-                rpy="0 0 0" />
-            <geometry>
-                <mesh
-                filename="package://nachi_mz04/meshes/Finger1.STL" />
-            </geometry>
-            </collision>
-        </link>
-        <joint
-            name="Joint_finger1"
-            type="prismatic">
-            <origin
-            xyz="0.0085302 -0.01642 0.04075"
-            rpy="0 0 -0.2618" />
-            <parent
-            link="Gripper" />
-            <child
-            link="Finger1" />
-            <axis
-            xyz="-1 0 0" />
-            <limit
-            lower="0"
-            upper="0.025"
-            effort="10"
-            velocity="0.4" />
-        </joint>
-        <link
-            name="Finger2">
-            <inertial>
-            <origin
-                xyz="-0.011604 -0.0080606 0.02143"
-                rpy="0 0 0" />
-            <mass
-                value="0.016828" />
-            <inertia
-                ixx="2.3705E-06"
-                ixy="-1.4315E-09"
-                ixz="-4.4948E-08"
-                iyy="3.3466E-06"
-                iyz="2.0551E-07"
-                izz="2.3409E-06" />
-            </inertial>
-            <visual>
-            <origin
-                xyz="0 0 0"
-                rpy="0 0 0" />
-            <geometry>
-                <mesh
-                filename="package://nachi_mz04/meshes/Finger2.STL" />
-            </geometry>
-            <material
-                name="">
-                <color
-                rgba="0.79216 0.81961 0.93333 1" />
-            </material>
-            </visual>
-            <collision>
-            <origin
-                xyz="0 0 0"
-                rpy="0 0 0" />
-            <geometry>
-                <mesh
-                filename="package://nachi_mz04/meshes/Finger2.STL" />
-            </geometry>
-            </collision>
-        </link>
-        <joint
-            name="Joint_finger2"
-            type="prismatic">
-            <origin
-            xyz="-0.0085302 0.01642 0.04075"
-            rpy="0 0 -0.2618" />
-            <parent
-            link="Gripper" />
-            <child
-            link="Finger2" />
-            <axis
-            xyz="1 0 0" />
-            <limit
-            lower="0"
-            upper="0.025"
-            effort="10"
-            velocity="0.4" />
-            <mimic joint="Joint_finger1"
-            multiplier="1.0" offset="0.0"/>
-        </joint>
-        <link name="tcp">
-            <visual>
-                <geometry>
-                <sphere radius="0.005"/>
-                </geometry>
-                <material name="red">
-                <color rgba="1 0 0 1"/>
-                </material>
-            </visual>
-        </link>
-        <joint 
-            name="Joint_tcp"
-            type="fixed">
-            <parent link="Gripper"/>
-            <child link="tcp"/>
-            <origin xyz="0 0 0.075" rpy="0 0 0"/>
-       </joint>
-    </xacro:macro>
+        </visual>
+    </link>
+    <joint 
+        name="Joint_tcp"
+        type="fixed">
+        <parent link="Gripper"/>
+        <child link="tcp"/>
+        <origin xyz="0 0 0.075" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
 </robot>

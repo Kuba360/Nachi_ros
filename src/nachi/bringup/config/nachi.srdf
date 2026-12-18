@@ -30,14 +30,14 @@
 
   <group_state group="manipulator" name="home">
     <joint name="Joint_1" value="0"/>
-    <joint name="Joint_2" value="1.5708"/>
-    <joint name="Joint_3" value="0"/>
+    <joint name="Joint_2" value="1.3963"/>
+    <joint name="Joint_3" value="-0.139626"/>
     <joint name="Joint_4" value="0"/>
-    <joint name="Joint_5" value="0"/>
-    <joint name="Joint_6" value="0"/>
+    <joint name="Joint_5" value="-1.2566"/>
+    <joint name="Joint_6" value="-1.5708"/>
   </group_state>
 
-  <end_effector group="gripper" name="gripper" parent_group="manipulator" parent_link="Adapter2"/>
+  <end_effector group="gripper" name="tcp" parent_group="manipulator" parent_link="Gripper"/>
 
   <!--VIRTUAL JOINT: Purpose: this element defines a virtual joint between a robot link and an external frame of reference (considered fixed with respect to the robot)-->
   <virtual_joint name="world_joint" type="fixed" parent_frame="world" child_link="base_link" />

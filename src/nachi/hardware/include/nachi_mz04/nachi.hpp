@@ -15,6 +15,8 @@
 #ifndef NACHI_HPP
 #define NACHI_HPP
 
+
+
 #include <memory>
 #include <string>
 #include <vector>
@@ -55,12 +57,12 @@ public:
 
   return_type write(const rclcpp::Time & time, const rclcpp::Duration & period) override;
 
-  void output_comm_log();
 
 
 private:
   OpenNRIF communication_;
-  
+
+
   /// The size of this vector is (standard_interfaces_.size() x nr_joints)
   std::vector<double> joint_position_command_;
   std::vector<double> joint_position_;
@@ -73,18 +75,19 @@ private:
     };
   
 
-  char NACHI_buf[65536];
+
   double jnts_com[6];
 
-  float fValue[NUM_OF_AXES] = { 0 };
+  float fValueR[NUM_OF_AXES] = { 0 };
+  float fValueW[NUM_OF_AXES] = { 0 };
   bool config=false;
 
-  bool command_sent = false;
-  bool robot_init = false;
+
+
 
   // Store the command and state interfaces for the simulated robot
-  std::vector<double> hw_commands_;
-  std::vector<double> hw_states_;
+  //std::vector<double> hw_commands_;
+  //std::vector<double> hw_states_;
 };
 
 } 

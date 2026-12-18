@@ -35,6 +35,7 @@ def generate_launch_description():
         default_value="127.0.0.1",
         description="IP address of the Nachi robot simulation CFD.",
     )
+    #real_robot_ip="192.168.3.8"
 
     nachi_ip = LaunchConfiguration("nachi_ip")
     use_fake_hardware = LaunchConfiguration("use_fake_hardware")

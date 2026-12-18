@@ -1,36 +1,46 @@
-
-# Limits from documentation nachi mz04E-01
 joint_limits:
   Joint_1:
     has_velocity_limits: true
-    max_velocity: 0.83776
+    max_velocity: 8.3776
     has_acceleration_limits: true
-    max_acceleration: 3.7453
+    max_acceleration: 0.25
+    # has_jerk_limits: true
+    # max_jerk: 0.75
   Joint_2:
     has_velocity_limits: true
-    max_velocity: 0.80285
+    max_velocity: 8.0285
     has_acceleration_limits: true
-    max_acceleration: 3.7453
+    max_acceleration: 0.25
+    # has_jerk_limits: true
+    # max_jerk: 0.75
   Joint_3:
     has_velocity_limits: true
-    max_velocity: 0.90757
+    max_velocity: 9.0757
     has_acceleration_limits: true
-    max_acceleration: 3.7453
+    max_acceleration: 0.25
+    # has_jerk_limits: true
+    # max_jerk: 0.75
   Joint_4:
     has_velocity_limits: true
-    max_velocity: 0.97738
+    max_velocity: 9.7738
     has_acceleration_limits: true
-    max_acceleration: 3.7453
+    max_acceleration: 0.25
+    # has_jerk_limits: true
+    # max_jerk: 0.75
   Joint_5:
     has_velocity_limits: true
-    max_velocity: 0.97738
+    max_velocity: 9.7738
     has_acceleration_limits: true
-    max_acceleration: 3.7453
+    max_acceleration: 0.25
+    # has_jerk_limits: true
+    # max_jerk: 0.75
   Joint_6:
     has_velocity_limits: true
-    max_velocity: 1.5708
+    max_velocity: 15.708
     has_acceleration_limits: true
-    max_acceleration: 3.7453
+    max_acceleration: 0.25
+    # has_jerk_limits: true
+    # max_jerk: 0.75
   Joint_finger1:
     has_velocity_limits: true
     max_velocity: 0.1
