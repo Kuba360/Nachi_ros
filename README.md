@@ -18,3 +18,4 @@ The `ros2_control` layout and configuration patterns are based on `ros2_control_
 - MoveIt 2 configuration package:
   - SRDF, kinematics, joint limits, and RViz config files used for motion planning and visualization.
 
+https://github.com/user-attachments/assets/85a15829-2c99-4fa1-9b21-20fd3d810b9d
